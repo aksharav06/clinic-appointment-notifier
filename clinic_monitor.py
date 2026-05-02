@@ -4,13 +4,17 @@ import time
 import logging
 from datetime import datetime, date
 from typing import Optional
+from dotenv import load_dotenv
+import os
 
 import requests
 from playwright.sync_api import sync_playwright
 from apscheduler.schedulers.blocking import BlockingScheduler
 
+load_dotenv()
+
 BOOKING_URL = "https://mississaugafootclinic.janeapp.com/locations/mississauga-foot-clinic/book/month"
-DISCORD_WEBHOOK_URL = "https://discordapp.com/api/webhooks/1494749356702826536/cs2DARetKa0nXuy9H3mZfkt0SZ_xldViiEzxabEzNjqNwGdkv-WpBfxOk4lvnTRfLoNP"
+DISCORD_WEBHOOK_URL = os.getenv("DISCORD_WEBHOOK_URL")
 TARGET_DAYS = {3, 4, 5} # target_days[3] = Thursday, [4] = Friday, [5] = Saturday
 CHECK_INTERVAL = 30
 alerted_slots: set[str] = set()
